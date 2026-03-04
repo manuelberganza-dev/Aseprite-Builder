@@ -77,7 +77,7 @@ jobs:
       - name: Install build tools (CMake, Ninja, gh, OpenSSL)
         shell: pwsh
         run: |
-          choco install -y cmake ninja gh openssl.light
+          choco install cmake ninja openssl.light -y
 
       - name: Setup MSVC (x64)
         uses: ilammy/msvc-dev-cmd@v1
