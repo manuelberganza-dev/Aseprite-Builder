@@ -21,7 +21,7 @@ on:
         description: "Exact Skia asset name inside that release"
         required: true
         type: string
-        default: "Skia-Linux-Release-x64-libstdc++.zip"
+        default: "Skia-Linux-Release-x64.zip"
 
       build_type:
         description: "CMake build type"
