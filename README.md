@@ -75,15 +75,16 @@ It will:
    - `build_type`: usually `Release`.
 6. Click **Run workflow** and wait 20-40 minutes.
 
-### Installing on Omarchy (or any Linux desktop)
+## Instalacion Omarchy Linux
+
+```bash
+tar -xzf aseprite-linux-x64-*.tar.gz
+cd aseprite-linux-x64-*/
+./install.sh
+```
 
 1. Open the finished run in the **Actions** tab and download the artifact `aseprite-linux-x64-<version>.tar.gz`.
-2. Extract it and run the installer:
-   ```bash
-   tar -xzf aseprite-linux-x64-*.tar.gz
-   cd aseprite-linux-x64-*/
-   ./install.sh
-   ```
+2. Extract it and run the installer using the commands above.
 3. This installs to `~/.local/share/aseprite`, symlinks the binary into `~/.local/bin/aseprite`, drops a `.desktop` entry (with absolute `Exec`/`TryExec` paths for Omarchy's launcher), icons, and `.ase`/`.aseprite` MIME types into standard XDG user directories (`~/.local/share/applications`, `~/.local/share/icons/hicolor`, `~/.local/share/mime`), and verifies shared libraries via `ldd`. No root/sudo needed.
 4. **Aseprite** should now show up in your Omarchy app launcher. If it doesn't appear right away, log out/in once (or restart the launcher) so it picks up the new `.desktop` file.
 5. You can also just run `aseprite` from a terminal once `~/.local/bin` is on your `PATH` (it is by default on Omarchy).
