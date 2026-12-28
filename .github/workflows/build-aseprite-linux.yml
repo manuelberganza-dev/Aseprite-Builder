@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       aseprite_ref:
-        description: "Aseprite ref (tag/branch/commit). Use 'latest' to auto-resolve the newest release."
+        description: "Aseprite ref (tag/branch/commit). Use 'latest' to auto-resolve the newest release (currently v1.3.18.7)."
         required: true
         type: string
         default: "latest"
@@ -191,6 +191,7 @@ jobs:
           cmake \
             -G Ninja \
             -DCMAKE_BUILD_TYPE="${{ inputs.build_type }}" \
+            -DUPDATE_VERSION_WITH_GIT=OFF \
             -DLAF_BACKEND=skia \
             -DSKIA_DIR="${{ steps.skiapaths.outputs.SKIA_DIR }}" \
             -DSKIA_LIBRARY_DIR="${{ steps.skiapaths.outputs.SKIA_LIBRARY_DIR }}" \
@@ -224,6 +225,11 @@ jobs:
 
           cp -r aseprite/build/bin/. "$pkg/bin/"
           cp aseprite/src/desktop/linux/aseprite.desktop "$pkg/aseprite.desktop"
+
+          if [ -f "aseprite/src/desktop/linux/mime/aseprite.xml" ]; then
+            mkdir -p "$pkg/mime"
+            cp aseprite/src/desktop/linux/mime/aseprite.xml "$pkg/mime/aseprite.xml"
+          fi
 
           for size in 16 20 24 28 32 48 64 128 256; do
             src="aseprite/data/icons/ase${size}.png"

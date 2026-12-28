@@ -8,7 +8,7 @@ This repo contains GitHub Actions workflows that build **Aseprite** from the off
 
 ## Windows x64
 
-Current default: **Aseprite v1.3.17.2**, the latest stable release as of 2026-06-11.
+Current default: **Aseprite v1.3.18.7**, the latest stable release as of 2026-12-15.
 
 It will:
 
@@ -25,7 +25,7 @@ It will:
 3. Select the workflow named `Build Aseprite (Windows x64)`.
 4. Click **Run workflow** (top-right).
 5. Fill in:
-   - `aseprite_ref`: version to build. The default is `v1.3.17.2`.
+   - `aseprite_ref`: version to build. The default is `v1.3.18.7`.
    - `skia_release_tag`: usually leave empty (auto).
    - `skia_asset_name`: default should work; if a run fails it will print valid names.
    - `build_type`: usually `Release`.
@@ -36,7 +36,7 @@ When it finishes:
 
 1. Open the finished run in the **Actions** tab.
 2. Scroll to **Artifacts**.
-3. Download the zip named like `aseprite-windows-x64-v1.3.17.2.zip`.
+3. Download the zip named like `aseprite-windows-x64-v1.3.18.7.zip`.
 4. Extract it and run `aseprite.exe` from the extracted folder.
 
 ### Troubleshooting
@@ -59,7 +59,7 @@ It will:
 - Clone `aseprite/aseprite` at that ref.
 - Auto-detect the correct Skia branch from `INSTALL.md` and download the prebuilt `libstdc++` Skia package for Linux.
 - Install build dependencies and build Aseprite with CMake + Ninja + g++ on `ubuntu-latest`.
-- Package the binary together with the official `aseprite.desktop` launcher, app icons, and an `install.sh` script that registers Aseprite in your application menu (Omarchy / any freedesktop-compliant launcher, e.g. Walker), no `sudo` required.
+- Package the binary together with the official `aseprite.desktop` launcher, app icons, `.ase`/`.aseprite` MIME type definitions, and an `install.sh` script that registers Aseprite in your application menu (Omarchy / any freedesktop-compliant launcher, e.g. Walker), no `sudo` required.
 - Upload a `.tar.gz` artifact.
 
 ### How to build
@@ -69,7 +69,7 @@ It will:
 3. Select the workflow named `Build Aseprite (Linux x64)`.
 4. Click **Run workflow**.
 5. Fill in (defaults work for most people):
-   - `aseprite_ref`: `latest` builds the newest release; or give a specific tag like `v1.3.17.2`.
+   - `aseprite_ref`: `latest` builds the newest release (currently `v1.3.18.7`); or give a specific tag like `v1.3.18.7`.
    - `skia_release_tag`: usually leave empty (auto).
    - `skia_asset_name`: default should work; if a run fails it will print valid names.
    - `build_type`: usually `Release`.
@@ -84,9 +84,10 @@ It will:
    cd aseprite-linux-x64-*/
    ./install.sh
    ```
-3. This installs to `~/.local/share/aseprite`, symlinks the binary into `~/.local/bin/aseprite`, and drops a `.desktop` entry + icons into the standard XDG user directories (`~/.local/share/applications`, `~/.local/share/icons/hicolor`). No root/sudo needed.
+3. This installs to `~/.local/share/aseprite`, symlinks the binary into `~/.local/bin/aseprite`, drops a `.desktop` entry (with absolute `Exec`/`TryExec` paths for Omarchy's launcher), icons, and `.ase`/`.aseprite` MIME types into standard XDG user directories (`~/.local/share/applications`, `~/.local/share/icons/hicolor`, `~/.local/share/mime`), and verifies shared libraries via `ldd`. No root/sudo needed.
 4. **Aseprite** should now show up in your Omarchy app launcher. If it doesn't appear right away, log out/in once (or restart the launcher) so it picks up the new `.desktop` file.
 5. You can also just run `aseprite` from a terminal once `~/.local/bin` is on your `PATH` (it is by default on Omarchy).
+6. To uninstall cleanly later, run `./install.sh --uninstall`.
 
 ### Troubleshooting
 
