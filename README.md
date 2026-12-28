@@ -58,7 +58,7 @@ It will:
 - Resolve `aseprite_ref` (`latest`, or a specific tag/branch/commit).
 - Clone `aseprite/aseprite` at that ref.
 - Auto-detect the correct Skia branch from `INSTALL.md` and download the prebuilt `libstdc++` Skia package for Linux.
-- Install build dependencies and build Aseprite with CMake + Ninja + g++ on `ubuntu-latest`.
+- Install build dependencies and build Aseprite with CMake + Ninja + g++ on `ubuntu-24.04` targeting portable `x86-64` (compatible with CPUs without AVX2, e.g. `x86-64-v2`).
 - Package the binary together with the official `aseprite.desktop` launcher, app icons, `.ase`/`.aseprite` MIME type definitions, and an `install.sh` script that registers Aseprite in your application menu (Omarchy / any freedesktop-compliant launcher, e.g. Walker), no `sudo` required.
 - Upload a `.tar.gz` artifact.
 

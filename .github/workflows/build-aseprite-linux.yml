@@ -32,7 +32,9 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pin ubuntu-24.04 so system objects and toolchain target portable x86-64
+    # (avoids x86-64-v3 / AVX2 requirements on CPUs like Intel Celeron N5100).
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
 
     steps:
@@ -191,6 +193,8 @@ jobs:
           cmake \
             -G Ninja \
             -DCMAKE_BUILD_TYPE="${{ inputs.build_type }}" \
+            -DCMAKE_C_FLAGS="-march=x86-64" \
+            -DCMAKE_CXX_FLAGS="-march=x86-64" \
             -DUPDATE_VERSION_WITH_GIT=OFF \
             -DLAF_BACKEND=skia \
             -DSKIA_DIR="${{ steps.skiapaths.outputs.SKIA_DIR }}" \
@@ -213,6 +217,12 @@ jobs:
           chmod +x "$exe"
           echo "Runtime dependencies:"
           ldd "$exe" || true
+          echo "ELF ISA properties:"
+          readelf -n "$exe" | grep -i "ISA" || true
+          if readelf -n "$exe" | grep -qE "x86-64-v[34]"; then
+            echo "ERROR: Binary requires x86-64-v3/v4 (AVX2/AVX-512), incompatible with x86-64-v2 CPUs!" >&2
+            exit 1
+          fi
           xvfb-run -a "$exe" --version
 
       - name: Assemble package (binary + desktop launcher + icons + installer)
